@@ -36,7 +36,7 @@ def init_db() -> None:
                 title TEXT NOT NULL UNIQUE,
                 description TEXT NOT NULL DEFAULT '',
                 prompt TEXT NOT NULL DEFAULT '',
-                model TEXT NOT NULL DEFAULT 'deepseek-flash',
+                model TEXT NOT NULL DEFAULT 'nemotron-bolt',
                 voice_only INTEGER NOT NULL DEFAULT 0,
                 created_at REAL NOT NULL,
                 updated_at REAL NOT NULL
@@ -46,7 +46,7 @@ def init_db() -> None:
         columns = {r["name"] for r in conn.execute("PRAGMA table_info(projects)")}
         if "model" not in columns:  # tabel creat înainte de coloană
             conn.execute(
-                "ALTER TABLE projects ADD COLUMN model TEXT NOT NULL DEFAULT 'deepseek-flash'"
+                "ALTER TABLE projects ADD COLUMN model TEXT NOT NULL DEFAULT 'nemotron-bolt'"
             )
         if "voice_only" not in columns:
             # proiecte voice-only (fără UI de approve/deny, ex. robo-audio):
@@ -80,9 +80,9 @@ def create(title: str, description: str = "", prompt: str = "") -> dict[str, Any
     with _connect() as conn:
         try:
             conn.execute(
-                "INSERT INTO projects (id, title, description, prompt, created_at, updated_at) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (project_id, title, description, prompt, now, now),
+                "INSERT INTO projects (id, title, description, prompt, model, created_at, updated_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (project_id, title, description, prompt, "nemotron-bolt", now, now),
             )
         except sqlite3.IntegrityError:
             raise ValueError(f"Există deja un proiect cu titlul „{title}”.")

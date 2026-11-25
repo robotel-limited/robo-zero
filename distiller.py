@@ -1,4 +1,4 @@
-"""Distilarea ieșirilor lungi de tool cu Llama-3.2-3B-Instruct (local, SVAI :8098).
+"""Distilarea ieșirilor lungi de tool cu Nemotron-3.5-Bolt-E4B (local, SVAI :8097).
 
 Nota distilată înlocuiește ieșirea brută în istoricul agentului; brutul rămâne
 pe disc în .obs/ (vezi working_memory.store). Model mic cu tool-calling nativ.
@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import llm
 
-DISTILL_MODEL = "llama3.2-3b"
+DISTILL_MODEL = "nemotron-bolt"
 NOTE_PREFIX = "[notă distilată]"
 
 _SYSTEM = (

@@ -13,8 +13,8 @@ import working_memory
 # Oglindă a lui _WM_MODELS din agent.py — importul de-acolo ar crea un import
 # circular (agent.py importă acest modul). Ambele seturi se derivă din
 # distiller.DISTILL_MODEL; dacă se adaugă/elimină modele locale în agent.py,
-# se actualizează și aici.
-_WM_MODELS = {"gpt-oss-20b", distiller.DISTILL_MODEL}
+# se actualizează și aici. Modele locale cu ~16k context pentru working_memory.
+_WM_MODELS = {"llama3.2-3b", distiller.DISTILL_MODEL}
 
 
 def wm_active(agent) -> bool:

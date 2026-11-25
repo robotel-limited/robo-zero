@@ -2,7 +2,7 @@
   "verbose": true,
   "notify_telegram": false,
   "notify_sms": false,
-  "default_model": "qwen-flash",
-  "code_guard": true,
+  "default_model": "nemotron-bolt",
+  "code_guard": false,
   "working_memory": false
 }

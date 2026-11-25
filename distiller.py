@@ -1,16 +1,13 @@
-"""Distilarea ieșirilor lungi de tool cu SenseNova-Loop-9B (local, SVAI :8093).
+"""Distilarea ieșirilor lungi de tool cu Llama-3.2-3B-Instruct (local, SVAI :8098).
 
 Nota distilată înlocuiește ieșirea brută în istoricul agentului; brutul rămâne
-pe disc în .obs/ (vezi working_memory.store). Subsolul cu calea și lungimea îl
-scrie codul, nu modelul: testul offline din 2026-11-01 a arătat că un model de
-9B nu-și poate evalua fiabil completitudinea (confundă ce lipsește din IEȘIRE
-cu pașii rămași ai SARCINII). Fidelitatea extracției a fost 22/22 la 9 rulări.
+pe disc în .obs/ (vezi working_memory.store). Model mic cu tool-calling nativ.
 """
 from __future__ import annotations
 
 import llm
 
-DISTILL_MODEL = "sensenova-loop-9b"
+DISTILL_MODEL = "llama3.2-3b"
 NOTE_PREFIX = "[notă distilată]"
 
 _SYSTEM = (

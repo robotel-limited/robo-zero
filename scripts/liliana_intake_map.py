@@ -85,6 +85,18 @@ def _call_llm(text: str, _api_key: str = "") -> dict:
     return json.loads(_strip_code_block(raw))
 
 
+def _normalize_labs(labs) -> list:
+    """robo-med requires labs[N].unit; the LLM sometimes omits it. Default to ""."""
+    out = []
+    for lab in labs or []:
+        if isinstance(lab, dict):
+            lab = dict(lab)
+            if lab.get("unit") is None:
+                lab["unit"] = ""
+        out.append(lab)
+    return out
+
+
 def _build_intake(parsed: dict, mtime: str, email: str) -> dict:
     episode_date = parsed.get("episode_date") or mtime[:10]
     return {
@@ -95,7 +107,7 @@ def _build_intake(parsed: dict, mtime: str, email: str) -> dict:
         "pregnant": False,
         "episode_date": episode_date,
         "symptoms": parsed.get("symptoms") or [],
-        "labs": parsed.get("labs") or [],
+        "labs": _normalize_labs(parsed.get("labs")),
         "treatment": parsed.get("treatment") or [],
         "conditions": parsed.get("conditions") or [],
         "allergies": parsed.get("allergies") or [],
@@ -152,7 +164,7 @@ def _process(doc: dict) -> dict:
     pillars = sum([bool(intake["symptoms"]), bool(intake["labs"]), bool(intake["treatment"])])
     entry["pillars_count"] = pillars
 
-    if pillars >= 2:
+    if pillars >= 1:
         entry["valid"] = True
 
     return entry
